@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* LOADER CRITICAL — must be first, prevents flash */
+        #page-loader{position:fixed;inset:0;z-index:99999;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity .6s,visibility .6s}
+        #page-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+        .loader-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+        .loader-star{position:absolute;width:2px;height:2px;background:rgba(88,101,242,.7);border-radius:50%;animation:starTwinkle var(--d,3s) ease-in-out infinite var(--dl,0s)}
+        .loader-moon-wrap{position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center;animation:moonFloat 2.6s ease-in-out infinite;z-index:1}
+        .loader-moon{position:relative;width:90px;height:90px}
+        .loader-moon::before{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#4752c4,#5865F2,#7289DA);box-shadow:0 0 30px rgba(88,101,242,.9),0 0 60px rgba(88,101,242,.45)}
+        .loader-moon::after{content:'';position:absolute;top:-6px;left:20px;width:82px;height:82px;background:#07080c;border-radius:50%}
+        .loader-moon-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(88,101,242,.22) 0%,transparent 70%);animation:glowPulse 2.6s ease-in-out infinite}
+        .loader-brand{display:flex;flex-direction:column;align-items:center;gap:.3rem;z-index:1}
+        .loader-brand-name{font-family:-apple-system,sans-serif;font-size:1.8rem;font-weight:900;letter-spacing:5px;background:linear-gradient(135deg,#5865F2,#7289DA,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .loader-brand-sub{font-family:-apple-system,sans-serif;font-size:.65rem;color:#3a3f5c;letter-spacing:4px;text-transform:uppercase}
+        .loader-bar-wrap{width:150px;height:2px;background:rgba(88,101,242,.12);border-radius:99px;overflow:hidden;z-index:1}
+        .loader-bar{height:100%;width:0;background:linear-gradient(90deg,#4752c4,#5865F2,#a5b4fc);border-radius:99px;box-shadow:0 0 10px rgba(88,101,242,.9);animation:barFill .9s cubic-bezier(.4,0,.2,1) forwards}
+        @keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(5deg)}}
+        @keyframes glowPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.4);opacity:.3}}
+        @keyframes barFill{0%{width:0}60%{width:78%}85%{width:93%}100%{width:100%}}
+        @keyframes starTwinkle{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:1;transform:scale(1.8)}}
+        @keyframes pageFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status - Astraeus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="loader.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="status.css">
+    <style>
+        #page-loader{position:fixed;inset:0;z-index:99999;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+        .loader-brand-name{font-family:sans-serif;font-size:1.75rem;font-weight:800;letter-spacing:4px;color:#5865F2}
+        .loader-brand-sub{font-size:0.7rem;color:#4a5568;letter-spacing:4px;font-family:sans-serif}
+        .loader-moon{display:none}.loader-stars{display:none}.loader-moon-glow{display:none}
+        .loader-bar-wrap{width:160px;height:2px;background:rgba(88,101,242,.12);border-radius:99px;overflow:hidden}
+        .loader-bar{height:100%;width:0;background:linear-gradient(90deg,#5865F2,#7289DA);animation:barFill .85s forwards}
+        @keyframes barFill{0%{width:0}50%{width:70%}80%{width:90%}100%{width:100%}}
+        #page-loader.hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility .6s}
+    </style>
+</head>
+<body>
+<div id="page-loader">
+    <div class="loader-stars"></div>
+    <div class="loader-moon-wrap">
+        <div class="loader-moon-glow"></div>
+        <div class="loader-moon"></div>
+    </div>
+    <div class="loader-brand">
+        <span class="loader-brand-name">ASTRAEUS</span>
+        <span class="loader-brand-sub">One Bot. Total Control.</span>
+    </div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+
+<canvas id="stars-canvas"></canvas>
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo"><span class="logo-icon">🔱</span><span class="logo-text">Astraeus</span></div>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html"    class="nav-link">Home</a>
+            <a href="index.html#features" class="nav-link">Features</a>
+            <a href="commands.html" class="nav-link">Commands</a>
+            <a href="status.html"   class="nav-link active-page">Status</a>
+            <a href="faq.html"      class="nav-link">FAQ</a>
+            <a href="verify.html"   class="nav-btn">Invite Now</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Switch to light mode">☀️</button>
+        <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <div class="container">
+        <h1><span class="gradient-text">System Status</span></h1>
+        <p>Real-time status of all Astraeus systems and services.</p>
+        <div class="overall-status online" id="overallStatus">
+            <span class="overall-dot"></span>
+            <span class="overall-text">All Systems Operational</span>
+        </div>
+    </div>
+</div>
+
+<section class="status-section">
+    <div class="container">
+        <div class="status-cards">
+
+            <div class="status-card">
+                <div class="status-card-header">
+                    <span class="status-card-name">Bot Core</span>
+                    <span class="status-pill online">Operational</span>
+                </div>
+                <div class="status-card-bar">
+                    <div class="uptime-blocks" id="botBlocks"></div>
+                </div>
+                <div class="status-card-meta">
+                    <span>99.9% uptime (90 days)</span>
+                    <span class="status-latency">Latency: <strong id="botLatency">—</strong></span>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="status-card-header">
+                    <span class="status-card-name">Discord API</span>
+                    <span class="status-pill online">Operational</span>
+                </div>
+                <div class="status-card-bar">
+                    <div class="uptime-blocks" id="apiBlocks"></div>
+                </div>
+                <div class="status-card-meta">
+                    <span>99.8% uptime (90 days)</span>
+                    <span class="status-latency">Latency: <strong id="apiLatency">—</strong></span>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="status-card-header">
+                    <span class="status-card-name">Command Processing</span>
+                    <span class="status-pill online">Operational</span>
+                </div>
+                <div class="status-card-bar">
+                    <div class="uptime-blocks" id="cmdBlocks"></div>
+                </div>
+                <div class="status-card-meta">
+                    <span>100% uptime (90 days)</span>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="status-card-header">
+                    <span class="status-card-name">Database</span>
+                    <span class="status-pill online">Operational</span>
+                </div>
+                <div class="status-card-bar">
+                    <div class="uptime-blocks" id="dbBlocks"></div>
+                </div>
+                <div class="status-card-meta">
+                    <span>99.9% uptime (90 days)</span>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="status-card-header">
+                    <span class="status-card-name">Website</span>
+                    <span class="status-pill online">Operational</span>
+                </div>
+                <div class="status-card-bar">
+                    <div class="uptime-blocks" id="webBlocks"></div>
+                </div>
+                <div class="status-card-meta">
+                    <span>100% uptime (90 days)</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="status-stats-row">
+            <div class="status-stat-box">
+                <div class="ssb-value">4</div>
+                <div class="ssb-label">Servers</div>
+            </div>
+            <div class="status-stat-box">
+                <div class="ssb-value">33</div>
+                <div class="ssb-label">Users</div>
+            </div>
+            <div class="status-stat-box">
+                <div class="ssb-value">24</div>
+                <div class="ssb-label">Cached Users</div>
+            </div>
+            <div class="status-stat-box">
+                <div class="ssb-value" id="liveLatency">—<span style="font-size:1rem">ms</span></div>
+                <div class="ssb-label">Live Ping</div>
+            </div>
+        </div>
+
+        <div class="incident-log">
+            <h3 class="incident-title">Incident History</h3>
+            <div class="incident-entry no-incident">
+                <span class="incident-dot"></span>
+                No incidents reported in the last 90 days.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo"><span class="logo-icon">🔱</span><span class="logo-text">Astraeus</span></div>
+                <p class="footer-tagline">One bot. Total control.</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://youtube.com/@eclipse.tge8x?si=ksMrI9xB7YId5Szz" target="_blank" class="footer-link">YouTube</a>
+                <a href="https://discord.gg/THRwCuxJQX" target="_blank" class="footer-link">Discord</a>
+                <a href="tos.html" class="footer-link">Terms</a>
+                <a href="privacy.html" class="footer-link">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Astraeus. Built for Discord communities worldwide.</p></div>
+    </div>
+</footer>
+<script src="script.js"></script>
+<script src="loader.js"></script>
+<script src="status.js"></script>
+</body>
+</html>

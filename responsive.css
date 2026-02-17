@@ -1,0 +1,422 @@
+/* ================================================================
+   ASTRAEUS — responsive.css
+   Full device coverage:
+   Mobile · Tablet · Desktop · 4K · TV · Console (Xbox/PS4/PS5) · VR
+   ================================================================ */
+
+/* ── CSS viewport lock (prevents unwanted zoom on some browsers) ── */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* ================================================================
+   1. SMALL PHONES  (< 360px) — very old / budget handsets
+   ================================================================ */
+@media screen and (max-width: 359px) {
+    html { font-size: 13px; }
+
+    .container { padding: 0 1rem; }
+
+    .nav-container { padding: 0.75rem 1rem; }
+    .nav-logo { font-size: 1.1rem; }
+
+    .hero { padding-top: 70px; }
+    .hero-title { font-size: 2.2rem; }
+    .hero-subtitle { font-size: 0.95rem; }
+    .hero-description { font-size: 0.85rem; }
+    .btn { padding: 0.65rem 1.25rem; font-size: 0.85rem; }
+
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .stat-number { font-size: 2rem; }
+    .stat-label  { font-size: 0.75rem; }
+
+    .section { padding: 3rem 0; }
+    .section-title { font-size: 1.4rem; }
+
+    .features-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .feature-card  { padding: 1.25rem; }
+
+    .roadmap-grid { grid-template-columns: 1fr; }
+    .commands-grid { grid-template-columns: 1fr; }
+
+    .page-hero { padding: 5rem 0 2.5rem; }
+    .page-hero h1 { font-size: 1.6rem; }
+
+    .loader-brand-name { font-size: 1.3rem; letter-spacing: 3px; }
+    .loader-moon { width: 65px; height: 65px; }
+    .loader-moon::after { width: 58px; height: 58px; left: 14px; }
+    .loader-moon-wrap { width: 80px; height: 80px; }
+    .loader-bar-wrap { width: 110px; }
+}
+
+/* ================================================================
+   2. STANDARD PHONES  (360px – 480px)
+   ================================================================ */
+@media screen and (min-width: 360px) and (max-width: 480px) {
+    html { font-size: 14px; }
+
+    .container { padding: 0 1.25rem; }
+    .hero-title { font-size: 2.8rem; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .roadmap-grid  { grid-template-columns: 1fr; }
+    .commands-grid { grid-template-columns: 1fr; }
+    .hero-buttons  { flex-direction: column; align-items: center; }
+    .section { padding: 4rem 0; }
+    .page-hero { padding: 6rem 0 3rem; }
+
+    /* Loader */
+    .loader-brand-name { font-size: 1.5rem; letter-spacing: 3px; }
+    .loader-moon-wrap  { width: 90px; height: 90px; }
+    .loader-moon       { width: 75px; height: 75px; }
+    .loader-moon::after { width: 68px; height: 68px; left: 16px; }
+}
+
+/* ================================================================
+   3. LARGE PHONES / PHABLETS  (481px – 767px)
+   ================================================================ */
+@media screen and (min-width: 481px) and (max-width: 767px) {
+    html { font-size: 15px; }
+
+    .container { padding: 0 1.5rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .roadmap-grid  { grid-template-columns: 1fr; }
+    .commands-grid { grid-template-columns: 1fr; }
+    .stats-grid    { grid-template-columns: repeat(2, 1fr); }
+    .hero-buttons  { flex-direction: row; justify-content: center; }
+    .section { padding: 5rem 0; }
+}
+
+/* ================================================================
+   4. TABLET  (768px – 1023px) — iPad, Surface, etc.
+   ================================================================ */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    html { font-size: 15px; }
+
+    .nav-menu {
+        gap: 1.25rem;
+    }
+    .nav-link { font-size: 0.88rem; }
+
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .roadmap-grid  { grid-template-columns: repeat(2, 1fr); }
+    .commands-grid { grid-template-columns: 1fr; }
+    .stats-grid    { grid-template-columns: repeat(2, 1fr); }
+
+    .hero-title { font-size: 4rem; }
+    .section { padding: 5rem 0; }
+    .page-hero { padding: 7rem 0 3.5rem; }
+
+    /* Commands page */
+    .cmd-full-grid { grid-template-columns: repeat(2, 1fr); }
+    .status-stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ================================================================
+   5. SMALL DESKTOP / LAPTOP  (1024px – 1279px)
+   ================================================================ */
+@media screen and (min-width: 1024px) and (max-width: 1279px) {
+    html { font-size: 15px; }
+
+    .container { max-width: 1000px; }
+    .features-grid { grid-template-columns: repeat(3, 1fr); }
+    .roadmap-grid  { grid-template-columns: repeat(3, 1fr); }
+    .stats-grid    { grid-template-columns: repeat(4, 1fr); }
+    .cmd-full-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ================================================================
+   6. STANDARD DESKTOP  (1280px – 1919px)
+   ================================================================ */
+@media screen and (min-width: 1280px) and (max-width: 1919px) {
+    html { font-size: 16px; }
+
+    .container { max-width: 1200px; }
+    .features-grid { grid-template-columns: repeat(3, 1fr); }
+    .roadmap-grid  { grid-template-columns: repeat(3, 1fr); }
+    .stats-grid    { grid-template-columns: repeat(4, 1fr); }
+    .cmd-full-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ================================================================
+   7. 1080p / Full HD  (exact 1920px wide, common monitor + PS4/PS5/Xbox)
+   ================================================================ */
+@media screen and (min-width: 1920px) and (max-width: 2559px) {
+    html { font-size: 17px; }
+
+    .container     { max-width: 1400px; }
+    .nav-container { max-width: 1600px; }
+
+    .hero-title    { font-size: 7rem; }
+    .hero-subtitle { font-size: 1.6rem; }
+    .hero-description { font-size: 1.1rem; }
+
+    .features-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .roadmap-grid  { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .stats-grid    { grid-template-columns: repeat(4, 1fr); }
+    .cmd-full-grid { grid-template-columns: repeat(4, 1fr); }
+    .status-stats-row { grid-template-columns: repeat(4, 1fr); }
+
+    .section { padding: 8rem 0; }
+    .page-hero { padding: 10rem 0 5rem; }
+
+    /* Bigger loader for big screens */
+    .loader-moon-wrap   { width: 140px; height: 140px; }
+    .loader-moon        { width: 120px; height: 120px; }
+    .loader-moon::after { width: 108px; height: 108px; left: 26px; top: -8px; }
+    .loader-moon-glow   { width: 240px; height: 240px; }
+    .loader-brand-name  { font-size: 2.4rem; letter-spacing: 7px; }
+    .loader-bar-wrap    { width: 200px; }
+}
+
+/* ================================================================
+   8. 2K / QHD  (2560px – 3839px)
+   ================================================================ */
+@media screen and (min-width: 2560px) and (max-width: 3839px) {
+    html { font-size: 20px; }
+
+    .container     { max-width: 1800px; }
+    .nav-container { max-width: 2000px; }
+
+    .hero-title    { font-size: 8rem; }
+    .hero-subtitle { font-size: 1.9rem; }
+    .features-grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .roadmap-grid  { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .cmd-full-grid { grid-template-columns: repeat(5, 1fr); }
+
+    .nav-logo { font-size: 1.8rem; }
+    .nav-link  { font-size: 1rem; }
+    .nav-btn   { padding: 0.65rem 1.75rem; font-size: 1rem; }
+
+    .section { padding: 10rem 0; }
+    .stat-number { font-size: 4rem; }
+
+    .loader-moon-wrap   { width: 160px; height: 160px; }
+    .loader-moon        { width: 140px; height: 140px; }
+    .loader-moon::after { width: 126px; height: 126px; left: 30px; top: -10px; }
+    .loader-moon-glow   { width: 280px; height: 280px; }
+    .loader-brand-name  { font-size: 3rem; letter-spacing: 8px; }
+    .loader-bar-wrap    { width: 260px; height: 3px; }
+}
+
+/* ================================================================
+   9. 4K / UHD  (3840px+) — Large TVs, professional monitors
+   ================================================================ */
+@media screen and (min-width: 3840px) {
+    html { font-size: 26px; }
+
+    .container     { max-width: 2400px; }
+    .nav-container { max-width: 2800px; }
+
+    .hero-title    { font-size: 10rem; }
+    .hero-subtitle { font-size: 2.4rem; }
+    .features-grid { grid-template-columns: repeat(4, 1fr); gap: 3rem; }
+    .roadmap-grid  { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+    .cmd-full-grid { grid-template-columns: repeat(6, 1fr); }
+    .stats-grid    { grid-template-columns: repeat(4, 1fr); gap: 3rem; }
+
+    .navbar { padding: 0.5rem 0; }
+    .nav-logo { font-size: 2.2rem; }
+    .nav-link  { font-size: 1.2rem; }
+    .nav-btn   { padding: 0.8rem 2.2rem; font-size: 1.2rem; }
+
+    .section { padding: 14rem 0; }
+    .stat-number { font-size: 5rem; }
+    .stat-label  { font-size: 1.1rem; }
+
+    .loader-moon-wrap   { width: 220px; height: 220px; }
+    .loader-moon        { width: 190px; height: 190px; }
+    .loader-moon::after { width: 172px; height: 172px; left: 42px; top: -12px; }
+    .loader-moon-glow   { width: 380px; height: 380px; }
+    .loader-brand-name  { font-size: 4rem; letter-spacing: 10px; }
+    .loader-bar-wrap    { width: 360px; height: 4px; }
+}
+
+/* ================================================================
+   10. CONSOLE BROWSERS (Xbox / PS4 / PS5)
+       These browsers typically report ~1920×1080 or ~1280×720
+       but have lower DPR, no touch, and use D-pad/gamepad navigation.
+       We make focus states very prominent and targets large.
+   ================================================================ */
+@media screen and (min-width: 1280px) and (hover: hover) and (pointer: coarse) {
+    /* Gamepad / remote navigation — big focus rings */
+    a:focus, button:focus, input:focus, .nav-link:focus, .nav-btn:focus {
+        outline: 4px solid #5865F2 !important;
+        outline-offset: 6px !important;
+        border-radius: 6px;
+    }
+    /* Larger click/select targets */
+    .nav-link  { padding: 0.6rem 0.8rem; }
+    .nav-btn   { padding: 0.75rem 1.75rem; font-size: 1.05rem; }
+    .btn       { padding: 1rem 2.5rem; font-size: 1.1rem; }
+    .feature-card { padding: 2.5rem; }
+
+    /* Make footer links easier to navigate */
+    .footer-link { padding: 0.4rem 0.6rem; }
+}
+
+/* ================================================================
+   11. SMART TV / BROWSER TV  (large viewport, no touch, hover)
+       Typically 1920×1080 rendered at 1:1 or 2× DPR
+   ================================================================ */
+@media screen and (min-width: 1920px) and (hover: hover) and (pointer: fine) {
+    /* TV overscan safe area — keep content away from edges */
+    .container     { padding: 0 4rem; }
+    .nav-container { padding: 1.25rem 4rem; }
+    .page-hero     { padding: 9rem 0 4rem; }
+
+    /* Extra-visible focus */
+    a:focus, button:focus {
+        outline: 3px solid #7289DA !important;
+        outline-offset: 4px !important;
+    }
+}
+
+/* ================================================================
+   12. VR / WIDE-FOV HEADSETS (very wide aspect ratio)
+       Oculus Quest browser, Apple Vision Pro, etc.
+       These typically report very wide viewports at moderate height.
+   ================================================================ */
+@media screen and (min-aspect-ratio: 21/9) {
+    .hero {
+        min-height: 85vh;
+        padding-top: 100px;
+    }
+    .hero-content { max-width: 800px; }
+    .features-grid { grid-template-columns: repeat(3, 1fr); }
+    .roadmap-grid  { grid-template-columns: repeat(3, 1fr); }
+    .container { max-width: min(1400px, 80vw); }
+}
+
+@media screen and (min-aspect-ratio: 32/9) {
+    /* Ultra-ultrawide / VR side-by-side rendering */
+    .hero-title    { font-size: 5rem; }
+    .container     { max-width: min(1200px, 60vw); }
+    .features-grid { grid-template-columns: repeat(4, 1fr); }
+    .roadmap-grid  { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ================================================================
+   13. HIGH-DPR SCREENS (Retina, OLED phones, modern displays)
+       Ensure crisp rendering on 2× and 3× density screens
+   ================================================================ */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Sharper borders */
+    .nav-menu, .feature-card, .roadmap-card, .command-category,
+    .status-card, .stat-card, .faq-item, .text-block {
+        border-width: 0.5px;
+    }
+    /* Crisper canvas stars */
+    #stars-canvas {
+        image-rendering: crisp-edges;
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+/* ================================================================
+   14. TOUCH DEVICES (all phones + tablets)
+       Larger tap targets, remove hover-only effects
+   ================================================================ */
+@media (hover: none) and (pointer: coarse) {
+    /* Minimum 44×44px tap targets (Apple HIG / WCAG) */
+    .nav-link  { min-height: 44px; display: flex; align-items: center; }
+    .nav-btn   { min-height: 44px; }
+    .btn       { min-height: 48px; }
+    .footer-link { min-height: 44px; display: inline-flex; align-items: center; }
+    .filter-btn  { min-height: 40px; }
+    .faq-q       { min-height: 56px; }
+    .theme-toggle { width: 44px; height: 44px; }
+
+    /* Remove desktop hover transforms on touch */
+    .feature-card:hover,
+    .roadmap-card:hover,
+    .stat-card:hover,
+    .cmd-card:hover,
+    .dev-item:hover {
+        transform: none;
+    }
+
+    /* Slightly more padding for readability */
+    .feature-card  { padding: 1.75rem; }
+    .roadmap-card  { padding: 1.75rem; }
+}
+
+/* ================================================================
+   15. PRINT  (if someone prints a page)
+   ================================================================ */
+@media print {
+    #page-loader, #stars-canvas, .navbar,
+    .theme-toggle, .mobile-toggle,
+    .hero-buttons, .btn, .cta-section { display: none !important; }
+
+    body { background: #fff !important; color: #000 !important; }
+    .hero { min-height: auto; padding: 2rem 0; }
+    .section { padding: 2rem 0; }
+    .container { max-width: 100%; }
+    .gradient-text { -webkit-text-fill-color: #000 !important; color: #000 !important; }
+    a { color: #000 !important; text-decoration: underline; }
+}
+
+/* ================================================================
+   16. REDUCED MOTION  (accessibility — users who get motion sickness)
+   ================================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+    #stars-canvas { display: none; }
+}
+
+/* ================================================================
+   17. LANDSCAPE PHONE  (rotated mobile device)
+   ================================================================ */
+@media screen and (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+    .hero {
+        min-height: auto;
+        padding: 80px 0 3rem;
+    }
+    .hero-title       { font-size: 2.5rem; }
+    .hero-description { display: none; }
+    .stats-grid       { grid-template-columns: repeat(4, 1fr); }
+    .section          { padding: 3rem 0; }
+    #page-loader { gap: 1rem; }
+    .loader-moon-wrap { width: 70px; height: 70px; }
+    .loader-moon      { width: 58px; height: 58px; }
+    .loader-moon::after { width: 52px; height: 52px; left: 12px; }
+    .loader-moon-glow { width: 120px; height: 120px; }
+    .loader-brand-name { font-size: 1.3rem; }
+}
+
+/* ================================================================
+   18. GLOBAL SAFE DEFAULTS
+       These always apply regardless of device to ensure
+       nothing ever breaks layout.
+   ================================================================ */
+img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+* {
+    min-width: 0; /* prevents grid/flex overflow */
+}
+
+.container {
+    width: 100%;
+}
+
+/* Prevent text overflow on any device */
+h1, h2, h3, h4, h5, h6, p, span, a, li, code {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* Smooth scrolling only if no reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}

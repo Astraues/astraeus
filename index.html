@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* LOADER CRITICAL — must be first, prevents flash */
+        #page-loader{position:fixed;inset:0;z-index:99999;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity .6s,visibility .6s}
+        #page-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+        .loader-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+        .loader-star{position:absolute;width:2px;height:2px;background:rgba(88,101,242,.7);border-radius:50%;animation:starTwinkle var(--d,3s) ease-in-out infinite var(--dl,0s)}
+        .loader-moon-wrap{position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center;animation:moonFloat 2.6s ease-in-out infinite;z-index:1}
+        .loader-moon{position:relative;width:90px;height:90px}
+        .loader-moon::before{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#4752c4,#5865F2,#7289DA);box-shadow:0 0 30px rgba(88,101,242,.9),0 0 60px rgba(88,101,242,.45)}
+        .loader-moon::after{content:'';position:absolute;top:-6px;left:20px;width:82px;height:82px;background:#07080c;border-radius:50%}
+        .loader-moon-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(88,101,242,.22) 0%,transparent 70%);animation:glowPulse 2.6s ease-in-out infinite}
+        .loader-brand{display:flex;flex-direction:column;align-items:center;gap:.3rem;z-index:1}
+        .loader-brand-name{font-family:-apple-system,sans-serif;font-size:1.8rem;font-weight:900;letter-spacing:5px;background:linear-gradient(135deg,#5865F2,#7289DA,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .loader-brand-sub{font-family:-apple-system,sans-serif;font-size:.65rem;color:#3a3f5c;letter-spacing:4px;text-transform:uppercase}
+        .loader-bar-wrap{width:150px;height:2px;background:rgba(88,101,242,.12);border-radius:99px;overflow:hidden;z-index:1}
+        .loader-bar{height:100%;width:0;background:linear-gradient(90deg,#4752c4,#5865F2,#a5b4fc);border-radius:99px;box-shadow:0 0 10px rgba(88,101,242,.9);animation:barFill .9s cubic-bezier(.4,0,.2,1) forwards}
+        @keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(5deg)}}
+        @keyframes glowPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.4);opacity:.3}}
+        @keyframes barFill{0%{width:0}60%{width:78%}85%{width:93%}100%{width:100%}}
+        @keyframes starTwinkle{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:1;transform:scale(1.8)}}
+        @keyframes pageFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astraeus - Premium Discord Bot</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="loader.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        #page-loader{position:fixed;inset:0;z-index:99999;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+        .loader-brand-name{font-family:sans-serif;font-size:1.75rem;font-weight:800;letter-spacing:4px;color:#5865F2}
+        .loader-brand-sub{font-size:0.7rem;color:#4a5568;letter-spacing:4px;font-family:sans-serif}
+        .loader-moon{display:none}.loader-stars{display:none}.loader-moon-glow{display:none}
+        .loader-bar-wrap{width:160px;height:2px;background:rgba(88,101,242,.12);border-radius:99px;overflow:hidden}
+        .loader-bar{height:100%;width:0;background:linear-gradient(90deg,#5865F2,#7289DA);animation:barFill .85s forwards}
+        @keyframes barFill{0%{width:0}50%{width:70%}80%{width:90%}100%{width:100%}}
+        #page-loader.hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility .6s}
+    </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div id="page-loader">
+    <div class="loader-stars"></div>
+    <div class="loader-moon-wrap">
+        <div class="loader-moon-glow"></div>
+        <div class="loader-moon"></div>
+    </div>
+    <div class="loader-brand">
+        <span class="loader-brand-name">ASTRAEUS</span>
+        <span class="loader-brand-sub">One Bot. Total Control.</span>
+    </div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+
+<canvas id="stars-canvas"></canvas>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <span class="logo-icon">🔱</span>
+            <span class="logo-text">Astraeus</span>
+        </div>
+        <div class="nav-menu" id="navMenu">
+            <a href="#about"    class="nav-link">About</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="commands.html" class="nav-link">Commands</a>
+            <a href="#roadmap"  class="nav-link">Roadmap</a>
+            <a href="status.html"   class="nav-link">Status</a>
+            <a href="faq.html"      class="nav-link">FAQ</a>
+            <a href="verify.html"   class="nav-btn">Invite Now</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Switch to light mode">☀️</button>
+        <button class="mobile-toggle" id="mobileToggle">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">Now Available</div>
+            <h1 class="hero-title"><span class="gradient-text">Astraeus</span></h1>
+            <p class="hero-subtitle">One Bot. Total Control.</p>
+            <p class="hero-description">An all-in-one Discord bot built to give server owners total control over their community. Scale from small servers to large, complex communities with ease.</p>
+            <div class="hero-buttons">
+                <a href="verify.html" class="btn btn-primary">Add to Discord</a>
+                <a href="#features"   class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" data-target="4">0</div>
+                <div class="stat-label">Servers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="33">0</div>
+                <div class="stat-label">Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="24">0</div>
+                <div class="stat-label">Cached Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">99.9<span style="font-size:1.5rem">%</span></div>
+                <div class="stat-label">Uptime</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section about-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">About Astraeus</h2>
+            <p class="section-subtitle">Designed to replace the need for multiple bots</p>
+        </div>
+        <div class="about-content">
+            <p class="about-text">Astraeus combines moderation, security, utilities, tools, fun features, and server management into one powerful system. Whether you're managing a small community or a large complex server, Astraeus scales with your needs.</p>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="section features-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">What Astraeus Is Built For</h2>
+            <p class="section-subtitle">Comprehensive features for complete server control</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3 class="feature-title">Moderation &amp; Security</h3>
+                <p class="feature-description">Full server moderation and advanced security systems, including future anti-nuke protection</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚙️</div>
+                <h3 class="feature-title">Utilities &amp; Tools</h3>
+                <p class="feature-description">Comprehensive utilities, tools, and automation to streamline server management</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3 class="feature-title">Fun &amp; Engagement</h3>
+                <p class="feature-description">Interactive features and commands to keep your community engaged and entertained</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">Modern Commands</h3>
+                <p class="feature-description">Global slash commands with hybrid support for both prefix and slash command systems</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Clean Embeds</h3>
+                <p class="feature-description">Beautiful, responsive embeds and feedback for a professional server experience</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3 class="feature-title">Instant Ready</h3>
+                <p class="feature-description">All slash commands available immediately when added through the invite link</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="roadmap" class="section roadmap-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Development Roadmap</h2>
+            <p class="section-subtitle">Actively evolving with new features</p>
+        </div>
+        <div class="roadmap-grid">
+            <div class="roadmap-card in-progress">
+                <div class="roadmap-status"><span class="status-icon">🚧</span><span class="status-text">In Progress</span></div>
+                <h3 class="roadmap-title">Anti-Nuke Protection</h3>
+                <ul class="roadmap-features">
+                    <li>Mass ban / kick detection</li>
+                    <li>Role &amp; channel deletion protection</li>
+                    <li>Permission abuse prevention</li>
+                    <li>Automatic lockdown triggers</li>
+                </ul>
+                <div class="roadmap-footer"><strong>Core security optimizations</strong><p>Stability and performance improvements</p></div>
+            </div>
+            <div class="roadmap-card coming-soon">
+                <div class="roadmap-status"><span class="status-icon">🔜</span><span class="status-text">Coming Soon</span></div>
+                <h3 class="roadmap-title">Enhanced Features</h3>
+                <ul class="roadmap-features">
+                    <li>Advanced moderation logs</li>
+                    <li>Configurable auto-moderation</li>
+                    <li>Server protection presets</li>
+                    <li>Expanded utility commands</li>
+                    <li>More slash command enhancements</li>
+                    <li>Improved server configuration tools</li>
+                </ul>
+            </div>
+            <div class="roadmap-card future">
+                <div class="roadmap-status"><span class="status-icon">🌌</span><span class="status-text">Future Plans</span></div>
+                <h3 class="roadmap-title">Long-term Vision</h3>
+                <ul class="roadmap-features">
+                    <li>Full automation systems</li>
+                    <li>Custom server dashboards</li>
+                    <li>Role management utilities</li>
+                    <li>Fun &amp; interaction commands</li>
+                    <li>Deep server analytics</li>
+                    <li>Modular feature toggles</li>
+                </ul>
+            </div>
+        </div>
+        <div class="roadmap-note"><p>Astraeus is built with long-term scalability in mind. Features are continuously added and refined to ensure reliability, security, and ease of use.</p></div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Transform Your Server?</h2>
+            <p class="cta-subtitle">Join servers already using Astraeus for complete control and management</p>
+            <a href="verify.html" class="btn btn-cta">Add Astraeus to Discord</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo"><span class="logo-icon">🔱</span><span class="logo-text">Astraeus</span></div>
+                <p class="footer-tagline">One bot. Total control.</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://youtube.com/@eclipse.tge8x?si=ksMrI9xB7YId5Szz" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube</a>
+                <a href="https://discord.gg/THRwCuxJQX" target="_blank" rel="noopener noreferrer" class="footer-link">Discord Server</a>
+                <a href="tos.html" class="footer-link">Terms of Service</a>
+                <a href="privacy.html" class="footer-link">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Astraeus. Built for Discord communities worldwide.</p></div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

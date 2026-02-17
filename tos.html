@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* LOADER CRITICAL — must be first, prevents flash */
+        #page-loader{position:fixed;inset:0;z-index:99999;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity .6s,visibility .6s}
+        #page-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+        .loader-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+        .loader-star{position:absolute;width:2px;height:2px;background:rgba(88,101,242,.7);border-radius:50%;animation:starTwinkle var(--d,3s) ease-in-out infinite var(--dl,0s)}
+        .loader-moon-wrap{position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center;animation:moonFloat 2.6s ease-in-out infinite;z-index:1}
+        .loader-moon{position:relative;width:90px;height:90px}
+        .loader-moon::before{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#4752c4,#5865F2,#7289DA);box-shadow:0 0 30px rgba(88,101,242,.9),0 0 60px rgba(88,101,242,.45)}
+        .loader-moon::after{content:'';position:absolute;top:-6px;left:20px;width:82px;height:82px;background:#07080c;border-radius:50%}
+        .loader-moon-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(88,101,242,.22) 0%,transparent 70%);animation:glowPulse 2.6s ease-in-out infinite}
+        .loader-brand{display:flex;flex-direction:column;align-items:center;gap:.3rem;z-index:1}
+        .loader-brand-name{font-family:-apple-system,sans-serif;font-size:1.8rem;font-weight:900;letter-spacing:5px;background:linear-gradient(135deg,#5865F2,#7289DA,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .loader-brand-sub{font-family:-apple-system,sans-serif;font-size:.65rem;color:#3a3f5c;letter-spacing:4px;text-transform:uppercase}
+        .loader-bar-wrap{width:150px;height:2px;background:rgba(88,101,242,.12);border-radius:99px;overflow:hidden;z-index:1}
+        .loader-bar{height:100%;width:0;background:linear-gradient(90deg,#4752c4,#5865F2,#a5b4fc);border-radius:99px;box-shadow:0 0 10px rgba(88,101,242,.9);animation:barFill .9s cubic-bezier(.4,0,.2,1) forwards}
+        @keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(5deg)}}
+        @keyframes glowPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.4);opacity:.3}}
+        @keyframes barFill{0%{width:0}60%{width:78%}85%{width:93%}100%{width:100%}}
+        @keyframes starTwinkle{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:1;transform:scale(1.8)}}
+        @keyframes pageFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Astraeus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="loader.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="extra-pages.css">
+    <style>
+        #page-loader{position:fixed;inset:0;z-index:99999;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+        .loader-brand-name{font-family:sans-serif;font-size:1.75rem;font-weight:800;letter-spacing:4px;color:#5865F2}
+        .loader-brand-sub{font-size:0.7rem;color:#4a5568;letter-spacing:4px;font-family:sans-serif}
+        .loader-moon{display:none}.loader-stars{display:none}.loader-moon-glow{display:none}
+        .loader-bar-wrap{width:160px;height:2px;background:rgba(88,101,242,.12);border-radius:99px;overflow:hidden}
+        .loader-bar{height:100%;width:0;background:linear-gradient(90deg,#5865F2,#7289DA);animation:barFill .85s forwards}
+        @keyframes barFill{0%{width:0}50%{width:70%}80%{width:90%}100%{width:100%}}
+        #page-loader.hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility .6s}
+    </style>
+</head>
+<body>
+<div id="page-loader">
+    <div class="loader-stars"></div>
+    <div class="loader-moon-wrap">
+        <div class="loader-moon-glow"></div>
+        <div class="loader-moon"></div>
+    </div>
+    <div class="loader-brand">
+        <span class="loader-brand-name">ASTRAEUS</span>
+        <span class="loader-brand-sub">One Bot. Total Control.</span>
+    </div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+
+<canvas id="stars-canvas"></canvas>
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo"><span class="logo-icon">🔱</span><span class="logo-text">Astraeus</span></div>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html"    class="nav-link">Home</a>
+            <a href="commands.html" class="nav-link">Commands</a>
+            <a href="status.html"   class="nav-link">Status</a>
+            <a href="faq.html"      class="nav-link">FAQ</a>
+            <a href="verify.html"   class="nav-btn">Invite Now</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Switch to light mode">☀️</button>
+        <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <div class="container">
+        <h1><span class="gradient-text">Terms of Service</span></h1>
+        <p>Last updated: January 1, 2026</p>
+    </div>
+</div>
+
+<section class="text-section">
+    <div class="container narrow">
+        <div class="text-doc">
+
+            <div class="text-block">
+                <h2>1. Acceptance of Terms</h2>
+                <p>By adding Astraeus ("the Bot") to your Discord server or using any of our associated services, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you must not use the Bot.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>2. Description of Service</h2>
+                <p>Astraeus is a Discord bot that provides moderation, security, utility, and community management features to Discord servers. The service is provided free of charge and is subject to change at any time without notice.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>3. Eligibility</h2>
+                <p>You must be at least 13 years of age to use Astraeus, in compliance with Discord's own Terms of Service. By using the Bot, you represent and warrant that you meet this requirement.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>4. Acceptable Use</h2>
+                <p>You agree not to use Astraeus to:</p>
+                <ul>
+                    <li>Violate Discord's Terms of Service or Community Guidelines</li>
+                    <li>Harass, abuse, threaten, or harm any individual or group</li>
+                    <li>Distribute spam, malware, or any harmful content</li>
+                    <li>Attempt to exploit, abuse, or reverse-engineer the Bot</li>
+                    <li>Use the Bot for any illegal or unauthorized purpose</li>
+                    <li>Interfere with or disrupt the Bot's services or servers</li>
+                </ul>
+            </div>
+
+            <div class="text-block">
+                <h2>5. Bot Permissions</h2>
+                <p>Astraeus requests Administrator permission to function correctly. By granting this permission, you authorize the Bot to perform moderation actions, manage server settings, and access necessary server data within the scope of its features. You are responsible for ensuring appropriate permissions are granted only to trusted servers.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>6. Availability and Uptime</h2>
+                <p>We strive to maintain the Bot's availability at all times, however we do not guarantee uninterrupted access. The Bot may be unavailable due to maintenance, updates, or factors beyond our control. We are not liable for any loss or inconvenience resulting from downtime.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>7. Data</h2>
+                <p>Astraeus stores minimal server configuration data required for its features (such as prefix settings, welcome message configurations, and role assignments). We do not sell or share this data with third parties. For full details, see our <a href="privacy.html">Privacy Policy</a>.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>8. Termination</h2>
+                <p>We reserve the right to deny, suspend, or terminate access to Astraeus at any time and for any reason, including but not limited to violations of these Terms. You may remove the Bot from your server at any time.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>9. Disclaimer of Warranties</h2>
+                <p>Astraeus is provided "as is" and "as available" without any warranties of any kind, expressed or implied. We make no warranties regarding the Bot's reliability, accuracy, or fitness for a particular purpose.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>10. Limitation of Liability</h2>
+                <p>To the maximum extent permitted by law, Astraeus and its developers shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of or inability to use the Bot.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>11. Changes to Terms</h2>
+                <p>We reserve the right to update these Terms of Service at any time. Continued use of the Bot after changes constitutes acceptance of the revised terms. It is your responsibility to review these terms periodically.</p>
+            </div>
+
+            <div class="text-block">
+                <h2>12. Contact</h2>
+                <p>If you have any questions about these Terms of Service, please reach out via our <a href="https://discord.gg/THRwCuxJQX" target="_blank">Discord Server</a>.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo"><span class="logo-icon">🔱</span><span class="logo-text">Astraeus</span></div>
+                <p class="footer-tagline">One bot. Total control.</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://youtube.com/@eclipse.tge8x?si=ksMrI9xB7YId5Szz" target="_blank" class="footer-link">YouTube</a>
+                <a href="https://discord.gg/THRwCuxJQX" target="_blank" class="footer-link">Discord</a>
+                <a href="tos.html" class="footer-link">Terms</a>
+                <a href="privacy.html" class="footer-link">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Astraeus. Built for Discord communities worldwide.</p></div>
+    </div>
+</footer>
+<script src="script.js"></script>
+<script src="loader.js"></script>
+<script src="extra-pages.js"></script>
+</body>
+</html>

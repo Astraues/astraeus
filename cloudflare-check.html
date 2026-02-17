@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just a moment...</title>
+    <link rel="stylesheet" href="cloudflare-styles.css">
+</head>
+<body>
+    <div class="cf-wrapper">
+        <div class="cf-container">
+            <div class="cf-header">
+                <div class="cf-logo">
+                    <div class="shield-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L4 6V12C4 16.5 7 20.5 12 22C17 20.5 20 16.5 20 12V6L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                    <span class="cf-brand">Astraeus Security</span>
+                </div>
+            </div>
+
+            <div class="cf-content" id="verificationContent">
+                <h1 class="cf-title">Checking your browser before accessing astraeus.com</h1>
+                <p class="cf-subtitle">This process is automatic. Your browser will redirect to your requested content shortly.</p>
+                <p class="cf-info">Please allow up to 5 seconds...</p>
+
+                <div class="verification-box" id="verificationBox">
+                    <div class="checkbox-container" id="checkboxContainer">
+                        <input type="checkbox" id="verifyCheckbox" class="verify-checkbox">
+                        <label for="verifyCheckbox" class="checkbox-label">
+                            <span class="checkbox-custom" id="checkboxCustom">
+                                <svg class="checkbox-checkmark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <polyline points="20 6 9 17 4 12" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                                </svg>
+                                <div class="checkbox-spinner"></div>
+                            </span>
+                            <span class="checkbox-text">I'm not a robot</span>
+                        </label>
+                    </div>
+                    <div class="cloudflare-badge">
+                        <svg class="cf-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L4 6V12C4 16.5 7 20.5 12 22C17 20.5 20 16.5 20 12V6L12 2Z" fill="#f38020"></path>
+                        </svg>
+                        <div class="badge-text">
+                            <span class="badge-title">Protected by</span>
+                            <span class="badge-name">Astraeus</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="#10b981" stroke-width="2"></circle>
+                            <path d="M9 12L11 14L15 10" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                    <p class="success-text">Verification successful!</p>
+                    <p class="redirect-text">Redirecting to Astraeus...</p>
+                </div>
+            </div>
+
+            <div class="cf-footer">
+                <div class="footer-content">
+                    <div class="footer-item">
+                        <span class="footer-label">Cloudflare Ray ID:</span>
+                        <span class="footer-value" id="rayId">8d4c2b1a5f3e9d7c</span>
+                    </div>
+                    <div class="footer-item">
+                        <span class="footer-label">Your IP:</span>
+                        <span class="footer-value" id="userIp">Loading...</span>
+                    </div>
+                    <div class="footer-item">
+                        <span class="footer-label">Performance & security by</span>
+                        <span class="footer-brand">Astraeus Protection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="background-pattern"></div>
+    </div>
+
+    <script src="cloudflare-script.js"></script>
+</body>
+</html>

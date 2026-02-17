@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifying... - Astraeus</title>
+    <link rel="stylesheet" href="verify-styles.css">
+</head>
+<body>
+    <div class="verify-container">
+        <div class="verify-card">
+            <div class="verify-header">
+                <div class="logo-container">
+                    <span class="logo-icon">🔱</span>
+                    <span class="logo-text">Astraeus</span>
+                </div>
+            </div>
+
+            <div class="verify-content">
+                <div class="loading-container">
+                    <div class="loading-spinner"></div>
+                    <h1 class="verify-title" id="statusText">Verifying...</h1>
+                    <p class="verify-description" id="statusDescription">
+                        Please wait while we verify your request
+                    </p>
+                    
+                    <div class="progress-steps">
+                        <div class="step" id="step1">
+                            <div class="step-icon">
+                                <div class="step-loader"></div>
+                                <span class="step-check">✓</span>
+                            </div>
+                            <span class="step-text">Checking browser</span>
+                        </div>
+                        <div class="step" id="step2">
+                            <div class="step-icon">
+                                <div class="step-loader"></div>
+                                <span class="step-check">✓</span>
+                            </div>
+                            <span class="step-text">Analyzing behavior</span>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="step-icon">
+                                <div class="step-loader"></div>
+                                <span class="step-check">✓</span>
+                            </div>
+                            <span class="step-text">Verifying identity</span>
+                        </div>
+                        <div class="step" id="step4">
+                            <div class="step-icon">
+                                <div class="step-loader"></div>
+                                <span class="step-check">✓</span>
+                            </div>
+                            <span class="step-text">Granting access</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="verify-info">
+                    <p>This process is automatic and should complete in a few seconds.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="background-effects">
+            <div class="glow glow-1"></div>
+            <div class="glow glow-2"></div>
+            <div class="glow glow-3"></div>
+        </div>
+    </div>
+
+    <script src="verify-processing.js"></script>
+</body>
+</html>

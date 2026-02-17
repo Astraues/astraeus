@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification Complete - Astraeus</title>
+    <link rel="stylesheet" href="verify-styles.css">
+</head>
+<body>
+    <div class="verify-container">
+        <div class="verify-card success">
+            <div class="verify-header">
+                <div class="logo-container">
+                    <span class="logo-icon">🔱</span>
+                    <span class="logo-text">Astraeus</span>
+                </div>
+                <div class="status-badge success">
+                    <span class="status-dot"></span>
+                    <span>Verified</span>
+                </div>
+            </div>
+
+            <div class="verify-content">
+                <div class="success-icon">
+                    <div class="success-checkmark">
+                        <div class="check-icon">
+                            <span class="icon-line line-tip"></span>
+                            <span class="icon-line line-long"></span>
+                            <div class="icon-circle"></div>
+                            <div class="icon-fix"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h1 class="verify-title">Verification Successful!</h1>
+                <p class="verify-description">
+                    You've been verified as a human. You can now access Astraeus and all its features.
+                </p>
+
+                <div class="success-info">
+                    <div class="info-item">
+                        <span class="info-label">Status:</span>
+                        <span class="info-value">Verified</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Session ID:</span>
+                        <span class="info-value" id="sessionId">AST-XXXXX</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Valid Until:</span>
+                        <span class="info-value" id="validUntil">24 hours</span>
+                    </div>
+                </div>
+
+                <div class="verify-actions">
+                    <a href="https://discord.com/oauth2/authorize?client_id=1454948056201166989" class="btn-verify">
+                        <span>Continue to Discord</span>
+                        <div class="btn-shine"></div>
+                    </a>
+                    <a href="index.html" class="btn-back">Return to Homepage</a>
+                </div>
+            </div>
+
+            <div class="verify-footer">
+                <p class="footer-note">You will not need to verify again for 24 hours on this device.</p>
+            </div>
+        </div>
+
+        <div class="background-effects">
+            <div class="glow glow-1"></div>
+            <div class="glow glow-2"></div>
+            <div class="glow glow-3"></div>
+        </div>
+    </div>
+
+    <script src="verify-success.js"></script>
+</body>
+</html>

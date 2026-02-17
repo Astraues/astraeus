@@ -1,0 +1,61 @@
+/* ASTRAEUS CRESCENT MOON LOADER */
+#page-loader {
+    position:fixed; inset:0; z-index:99999;
+    background:#07080c;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:2rem;
+    transition:opacity 0.6s ease, visibility 0.6s ease;
+}
+#page-loader.hide { opacity:0; visibility:hidden; pointer-events:none; }
+.loader-stars { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.loader-star {
+    position:absolute; width:2px; height:2px;
+    background:rgba(88,101,242,0.7); border-radius:50%;
+    animation:starTwinkle var(--d,3s) ease-in-out infinite var(--dl,0s);
+}
+@keyframes starTwinkle { 0%,100%{opacity:.15;transform:scale(1)} 50%{opacity:1;transform:scale(1.8)} }
+.loader-moon-wrap {
+    position:relative; width:110px; height:110px;
+    display:flex; align-items:center; justify-content:center;
+    animation:moonFloat 2.6s ease-in-out infinite;
+    z-index:1;
+}
+@keyframes moonFloat { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-16px) rotate(5deg)} }
+.loader-moon-glow {
+    position:absolute; width:180px; height:180px; border-radius:50%;
+    background:radial-gradient(circle,rgba(88,101,242,0.22) 0%,transparent 70%);
+    animation:glowPulse 2.6s ease-in-out infinite;
+}
+@keyframes glowPulse { 0%,100%{transform:scale(1);opacity:.7} 50%{transform:scale(1.4);opacity:.3} }
+.loader-moon { position:relative; width:90px; height:90px; }
+.loader-moon::before {
+    content:''; position:absolute; inset:0; border-radius:50%;
+    background:linear-gradient(135deg,#4752c4,#5865F2,#7289DA);
+    box-shadow:0 0 30px rgba(88,101,242,.9),0 0 60px rgba(88,101,242,.45),0 0 100px rgba(88,101,242,.2);
+}
+.loader-moon::after {
+    content:''; position:absolute; top:-6px; left:20px;
+    width:82px; height:82px; background:#07080c; border-radius:50%;
+    box-shadow:-4px 0 20px rgba(88,101,242,.1);
+}
+.loader-brand { display:flex; flex-direction:column; align-items:center; gap:.3rem; z-index:1; }
+.loader-brand-name {
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:1.8rem; font-weight:900; letter-spacing:5px;
+    background:linear-gradient(135deg,#5865F2,#7289DA,#a5b4fc);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.loader-brand-sub {
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:.65rem; color:#3a3f5c; letter-spacing:4px; text-transform:uppercase;
+}
+.loader-bar-wrap { width:150px; height:2px; background:rgba(88,101,242,.12); border-radius:99px; overflow:hidden; z-index:1; }
+.loader-bar {
+    height:100%; width:0%; position:relative;
+    background:linear-gradient(90deg,#4752c4,#5865F2,#a5b4fc); border-radius:99px;
+    box-shadow:0 0 10px rgba(88,101,242,.9);
+    animation:barFill .9s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes barFill { 0%{width:0} 60%{width:78%} 85%{width:93%} 100%{width:100%} }
+body.page-ready > *:not(#page-loader) { animation:pageFadeIn .5s ease forwards; }
+@keyframes pageFadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }

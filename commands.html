@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* LOADER CRITICAL — must be first, prevents flash */
+        #page-loader{position:fixed;inset:0;z-index:99999;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity .6s,visibility .6s}
+        #page-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+        .loader-stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+        .loader-star{position:absolute;width:2px;height:2px;background:rgba(88,101,242,.7);border-radius:50%;animation:starTwinkle var(--d,3s) ease-in-out infinite var(--dl,0s)}
+        .loader-moon-wrap{position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center;animation:moonFloat 2.6s ease-in-out infinite;z-index:1}
+        .loader-moon{position:relative;width:90px;height:90px}
+        .loader-moon::before{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#4752c4,#5865F2,#7289DA);box-shadow:0 0 30px rgba(88,101,242,.9),0 0 60px rgba(88,101,242,.45)}
+        .loader-moon::after{content:'';position:absolute;top:-6px;left:20px;width:82px;height:82px;background:#07080c;border-radius:50%}
+        .loader-moon-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(88,101,242,.22) 0%,transparent 70%);animation:glowPulse 2.6s ease-in-out infinite}
+        .loader-brand{display:flex;flex-direction:column;align-items:center;gap:.3rem;z-index:1}
+        .loader-brand-name{font-family:-apple-system,sans-serif;font-size:1.8rem;font-weight:900;letter-spacing:5px;background:linear-gradient(135deg,#5865F2,#7289DA,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .loader-brand-sub{font-family:-apple-system,sans-serif;font-size:.65rem;color:#3a3f5c;letter-spacing:4px;text-transform:uppercase}
+        .loader-bar-wrap{width:150px;height:2px;background:rgba(88,101,242,.12);border-radius:99px;overflow:hidden;z-index:1}
+        .loader-bar{height:100%;width:0;background:linear-gradient(90deg,#4752c4,#5865F2,#a5b4fc);border-radius:99px;box-shadow:0 0 10px rgba(88,101,242,.9);animation:barFill .9s cubic-bezier(.4,0,.2,1) forwards}
+        @keyframes moonFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(5deg)}}
+        @keyframes glowPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.4);opacity:.3}}
+        @keyframes barFill{0%{width:0}60%{width:78%}85%{width:93%}100%{width:100%}}
+        @keyframes starTwinkle{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:1;transform:scale(1.8)}}
+        @keyframes pageFadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commands - Astraeus</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="loader.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="commands.css">
+    <style>
+        #page-loader{position:fixed;inset:0;z-index:99999;background:#07080c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+        .loader-brand-name{font-family:sans-serif;font-size:1.75rem;font-weight:800;letter-spacing:4px;color:#5865F2}
+        .loader-brand-sub{font-size:0.7rem;color:#4a5568;letter-spacing:4px;font-family:sans-serif}
+        .loader-moon{display:none}.loader-stars{display:none}.loader-moon-glow{display:none}
+        .loader-bar-wrap{width:160px;height:2px;background:rgba(88,101,242,.12);border-radius:99px;overflow:hidden}
+        .loader-bar{height:100%;width:0;background:linear-gradient(90deg,#5865F2,#7289DA);animation:barFill .85s forwards}
+        @keyframes barFill{0%{width:0}50%{width:70%}80%{width:90%}100%{width:100%}}
+        #page-loader.hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility .6s}
+    </style>
+</head>
+<body>
+<div id="page-loader">
+    <div class="loader-stars"></div>
+    <div class="loader-moon-wrap">
+        <div class="loader-moon-glow"></div>
+        <div class="loader-moon"></div>
+    </div>
+    <div class="loader-brand">
+        <span class="loader-brand-name">ASTRAEUS</span>
+        <span class="loader-brand-sub">One Bot. Total Control.</span>
+    </div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+
+<canvas id="stars-canvas"></canvas>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="nav-logo"><span class="logo-icon">🔱</span><span class="logo-text">Astraeus</span></div>
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html"    class="nav-link">Home</a>
+            <a href="index.html#features" class="nav-link">Features</a>
+            <a href="commands.html" class="nav-link active-page">Commands</a>
+            <a href="status.html"   class="nav-link">Status</a>
+            <a href="faq.html"      class="nav-link">FAQ</a>
+            <a href="verify.html"   class="nav-btn">Invite Now</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Switch to light mode">☀️</button>
+        <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <div class="container">
+        <h1><span class="gradient-text">Commands</span></h1>
+        <p>Every command available in Astraeus — searchable, filterable, and ready to use.</p>
+        <div class="cmd-search-wrap">
+            <input type="text" id="cmdSearch" placeholder="Search commands..." class="cmd-search">
+        </div>
+        <div class="cmd-filter-wrap">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="moderation">Moderation</button>
+            <button class="filter-btn" data-filter="welcome">Welcome</button>
+            <button class="filter-btn" data-filter="utility">Utility</button>
+            <button class="filter-btn" data-filter="invite">Invites</button>
+            <button class="filter-btn" data-filter="vanity">Vanity</button>
+            <button class="filter-btn" data-filter="auto">Auto</button>
+        </div>
+    </div>
+</div>
+
+<section class="cmd-page-section">
+    <div class="container">
+        <div class="cmd-count"><span id="cmdCount">38</span> commands available</div>
+        <div class="cmd-full-grid" id="cmdGrid">
+
+            <!-- MODERATION -->
+            <div class="cmd-card" data-cat="moderation"><div class="cmd-card-code">+mute</div><div class="cmd-card-desc">Mute a user in the server</div><span class="cmd-cat-badge moderation">Moderation</span></div>
+            <div class="cmd-card" data-cat="moderation"><div class="cmd-card-code">+ban</div><div class="cmd-card-desc">Ban a user from the server</div><span class="cmd-cat-badge moderation">Moderation</span></div>
+            <div class="cmd-card" data-cat="moderation"><div class="cmd-card-code">+kick</div><div class="cmd-card-desc">Kick a user from the server</div><span class="cmd-cat-badge moderation">Moderation</span></div>
+            <div class="cmd-card" data-cat="moderation"><div class="cmd-card-code">+unban</div><div class="cmd-card-desc">Unban a user from the server</div><span class="cmd-cat-badge moderation">Moderation</span></div>
+            <div class="cmd-card" data-cat="moderation"><div class="cmd-card-code">+unmute</div><div class="cmd-card-desc">Unmute a user in the server</div><span class="cmd-cat-badge moderation">Moderation</span></div>
+
+            <!-- WELCOME -->
+            <div class="cmd-card" data-cat="welcome"><div class="cmd-card-code">+welc add</div><div class="cmd-card-desc">Setup welcome messages</div><span class="cmd-cat-badge welcome">Welcome</span></div>
+            <div class="cmd-card" data-cat="welcome"><div class="cmd-card-code">+welc remove</div><div class="cmd-card-desc">Remove welcome messages</div><span class="cmd-cat-badge welcome">Welcome</span></div>
+            <div class="cmd-card" data-cat="welcome"><div class="cmd-card-code">+welc test</div><div class="cmd-card-desc">Test your welcome setup</div><span class="cmd-cat-badge welcome">Welcome</span></div>
+            <div class="cmd-card" data-cat="welcome"><div class="cmd-card-code">+welclog</div><div class="cmd-card-desc">View welcome message logs</div><span class="cmd-cat-badge welcome">Welcome</span></div>
+            <div class="cmd-card" data-cat="welcome"><div class="cmd-card-code">+leavelog</div><div class="cmd-card-desc">View leave message logs</div><span class="cmd-cat-badge welcome">Welcome</span></div>
+
+            <!-- INVITE -->
+            <div class="cmd-card" data-cat="invite"><div class="cmd-card-code">+invites</div><div class="cmd-card-desc">View a user's invites</div><span class="cmd-cat-badge invite">Invites</span></div>
+            <div class="cmd-card" data-cat="invite"><div class="cmd-card-code">+inviteleaderboard</div><div class="cmd-card-desc">View the invite leaderboard</div><span class="cmd-cat-badge invite">Invites</span></div>
+            <div class="cmd-card" data-cat="invite"><div class="cmd-card-code">+resetinvites</div><div class="cmd-card-desc">Reset all user invites</div><span class="cmd-cat-badge invite">Invites</span></div>
+
+            <!-- UTILITY -->
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+ping</div><div class="cmd-card-desc">Check the bot's latency</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility owner"><div class="cmd-card-code">+status</div><div class="cmd-card-desc">View bot status — Owner only</div><span class="cmd-cat-badge owner">Owner</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+afk</div><div class="cmd-card-desc">Set your AFK status</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+avatar</div><div class="cmd-card-desc">View a user's avatar</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+setprefix</div><div class="cmd-card-desc">Change the bot's prefix</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+steal</div><div class="cmd-card-desc">Add an emoji to your server</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+info</div><div class="cmd-card-desc">View bot information</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+userinfo</div><div class="cmd-card-desc">View a user's information</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+serverinfo</div><div class="cmd-card-desc">View server information (alias: si)</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+uptime</div><div class="cmd-card-desc">View bot uptime</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+role</div><div class="cmd-card-desc">Give roles by sending messages</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+help</div><div class="cmd-card-desc">View help information</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+servers</div><div class="cmd-card-desc">View how many servers the bot is in</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+people</div><div class="cmd-card-desc">See who is using the bot (dev)</div><span class="cmd-cat-badge utility">Utility</span></div>
+            <div class="cmd-card" data-cat="utility"><div class="cmd-card-code">+say</div><div class="cmd-card-desc">Make the bot say something in a channel</div><span class="cmd-cat-badge utility">Utility</span></div>
+
+            <!-- VANITY -->
+            <div class="cmd-card" data-cat="vanity"><div class="cmd-card-code">+vanity url</div><div class="cmd-card-desc">Detects status bio for vanity role</div><span class="cmd-cat-badge vanity">Vanity</span></div>
+            <div class="cmd-card" data-cat="vanity"><div class="cmd-card-code">+vanity role</div><div class="cmd-card-desc">Set the vanity role for status detection</div><span class="cmd-cat-badge vanity">Vanity</span></div>
+            <div class="cmd-card" data-cat="vanity"><div class="cmd-card-code">+vanity remove</div><div class="cmd-card-desc">Remove the vanity role</div><span class="cmd-cat-badge vanity">Vanity</span></div>
+            <div class="cmd-card" data-cat="vanity"><div class="cmd-card-code">+vanity message</div><div class="cmd-card-desc">View the vanity message</div><span class="cmd-cat-badge vanity">Vanity</span></div>
+
+            <!-- AUTO -->
+            <div class="cmd-card" data-cat="auto"><div class="cmd-card-code">+autoresponder add</div><div class="cmd-card-desc">Add an autoresponder</div><span class="cmd-cat-badge auto">Auto</span></div>
+            <div class="cmd-card" data-cat="auto"><div class="cmd-card-code">+autoresponder remove</div><div class="cmd-card-desc">Remove an autoresponder</div><span class="cmd-cat-badge auto">Auto</span></div>
+            <div class="cmd-card" data-cat="auto"><div class="cmd-card-code">+autorole add</div><div class="cmd-card-desc">Add an autorole</div><span class="cmd-cat-badge auto">Auto</span></div>
+            <div class="cmd-card" data-cat="auto"><div class="cmd-card-code">+autorole remove</div><div class="cmd-card-desc">Remove an autorole</div><span class="cmd-cat-badge auto">Auto</span></div>
+            <div class="cmd-card" data-cat="auto"><div class="cmd-card-code">+autorole list</div><div class="cmd-card-desc">List all autoroles</div><span class="cmd-cat-badge auto">Auto</span></div>
+
+        </div>
+
+        <!-- IN DEVELOPMENT -->
+        <div class="dev-section-block">
+            <div class="dev-section-header"><span>🚧</span> In Development</div>
+            <div class="dev-section-grid">
+                <div class="dev-section-card"><code>+bannerstyle</code><span>Customize banner styles for your server</span></div>
+                <div class="dev-section-card"><code>+search</code><span>Search through Google and post results in Discord</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo"><span class="logo-icon">🔱</span><span class="logo-text">Astraeus</span></div>
+                <p class="footer-tagline">One bot. Total control.</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://youtube.com/@eclipse.tge8x?si=ksMrI9xB7YId5Szz" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube</a>
+                <a href="https://discord.gg/THRwCuxJQX" target="_blank" rel="noopener noreferrer" class="footer-link">Discord</a>
+                <a href="tos.html" class="footer-link">Terms</a>
+                <a href="privacy.html" class="footer-link">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Astraeus. Built for Discord communities worldwide.</p></div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="loader.js"></script>
+<script src="commands.js"></script>
+</body>
+</html>
